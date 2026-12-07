@@ -11,7 +11,7 @@ Management Science & Technology @ AUEB, Athens. I build AI products and put them
 
 **stack i actually reach for**
 
-![Python](https://img.shields.io/badge/Python-3670A0?style=flat-square&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white) ![Vercel](https://img.shields.io/badge/Vercel-000000?style=flat-square&logo=vercel&logoColor=white) ![Claude](https://img.shields.io/badge/Claude_API-D97757?style=flat-square&logo=anthropic&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3670A0?style=flat-square&logo=python&logoColor=ffdd54) ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white) ![React](https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB) ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=flat-square&logo=supabase&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white) ![Three.js](https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white)
 
 ### projects
 
@@ -25,6 +25,6 @@ Management Science & Technology @ AUEB, Athens. I build AI products and put them
 | 5 | [**ScanPlay**](https://github.com/fanispapaspyrou/commit_athens) | hand-tracking 3D mini game: move and resize objects with your bare hand · Commit Athens hackathon build |
 | 6 | [**subtrack**](https://github.com/fanispapaspyrou/subtrack) | CLI tracker for subscriptions and free trials · tested in CI |
 
-**track record:** hackathons at Gen AI Summit and Commit Athens · led my school's CanSat team at the Greek national competition
+**track record:** 🥈 2nd place at the University of Athens hackathon · hackathons at Gen AI Summit and Commit Athens · led my school's CanSat team at the Greek national competition
 
-**off the keyboard:** skiing every winter, running (5 km in 20:40)
+**off the keyboard:** lifting, skiing every winter, running (5 km in 20:40)
