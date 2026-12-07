@@ -1,33 +1,34 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg"><img src="assets/hero-light.svg" alt="Theofanis Papaspyrou. Tech enthusiast building AI agents and web tools. A contour map with a ski-touring track climbing to a summit."></picture>
+## December 2026 update
 
-I'm Fanis, a tech enthusiast in my first year of Management Science and Technology at AUEB in Athens. I learn by building: AI agents and web tools in Python and TypeScript, usually for a problem I actually have. Right now that's lineup, which finds the tech events worth going to, and cue, which turns Moodle into one clear page per course project. Long term, I want to start a company.
+I'm Fanis, a tech enthusiast in Athens who builds AI products and puts them live. This month [lineup](https://www.meetlineup.app) went live, and [cue](https://github.com/fanispapaspyrou/cue) started turning my university's Moodle into one clear page per course project.
 
-### Projects
+**Ask:** if you're a founder or builder and want a teammate who ships, [message me on LinkedIn](https://www.linkedin.com/in/fanis-papaspyrou).
 
-<a href="https://github.com/fanispapaspyrou/lineup"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/lineup-dark.svg"><img src="assets/lineup-light.svg" alt="lineup, live at meetlineup.app: Installable web app that scouts hackathons, conferences and fellowships every morning and scores each one 0 to 10 for you, with the reason why. Built with React, TypeScript, Supabase, Claude Haiku, Vercel, GitHub Actions. The picture shows events as spot heights on a contour map, the best-scoring ones on the summits."></picture></a>
+### Shipped
 
-<p>
-<a href="https://github.com/fanispapaspyrou/cue"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/cue-dark.svg"><img src="assets/cue-light.svg" alt="cue: Turns AUEB's Moodle into one page per course project, every deadline linked to its source. Built with Python, Claude, React, TypeScript, Supabase." width="49%"></picture></a>
-<a href="https://github.com/fanispapaspyrou/alpenguard"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/alpenguard-dark.svg"><img src="assets/alpenguard-light.svg" alt="alpenguard: Avalanche safety map for ski touring with the bulletin, slope angles and trip reports in 3D. Built with TypeScript, React, Three.js, MapLibre, Vite." width="49%"></picture></a>
-</p>
-<p>
-<a href="https://github.com/fanispapaspyrou/company_lookup_agent"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/company_lookup_agent-dark.svg"><img src="assets/company_lookup_agent-light.svg" alt="company_lookup_agent: Researches a company from its URL and writes a sourced profile. Hand-written tool-calling loop. Built with Python, Gemini, Firecrawl, Pydantic, Streamlit." width="49%"></picture></a>
-<a href="https://github.com/fanispapaspyrou/hackscout"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/hackscout-dark.svg"><img src="assets/hackscout-light.svg" alt="hackscout: Daily scout for hackathons and tech events. Filters them by my criteria, alerts me on Telegram. Built with TypeScript, Claude, Cloudflare Workers, Turso, Telegram." width="49%"></picture></a>
-</p>
+**[lineup](https://www.meetlineup.app)** scouts hackathons, conferences and fellowships every morning and scores each one 0 to 10 for you, with the reason why. It's an installable web app on React, Supabase and Claude Haiku ([source](https://github.com/fanispapaspyrou/lineup)).
 
-lineup is live at [meetlineup.app](https://www.meetlineup.app), and alpenguard at [alpenguard-theta.vercel.app](https://alpenguard-theta.vercel.app).
+<a href="https://www.meetlineup.app"><img src="assets/lineup.png" width="100%" alt="lineup's landing page: the headline 'Never miss the opportunities that matter' beside a sample lineup of events scored 9, 8, 6, 5 and 2, each with a one-line reason"></a>
 
-### What I build with
+### Building
 
-- **Python** for agents, data pipelines and command-line tools
-- **TypeScript and React** with Vite, Tailwind, GSAP, Three.js and MapLibre
-- **AI:** the Claude API, Claude Code, Gemini function calling, MCP, Firecrawl
-- **Shipping:** Supabase, Vercel, GitHub Actions and Cloudflare Workers, with Playwright for end-to-end tests
+**[cue](https://github.com/fanispapaspyrou/cue)** gathers every AUEB course project from Moodle into one page: instructions, deliverables and deadlines, each linked to its source. Fetching and extraction work; the web app is next, built with a collaborator in Python, React and Supabase.
 
-### Away from the keyboard
+### Earlier work
 
-- Led my school's CanSat team in 2024. We designed, built and launched a can-sized satellite prototype in the Greek national competition.
-- Skiing every winter since ski academy as a kid, which is where alpenguard came from. I also run: 5 km in 20:40.
-- On the sponsors team at FSDET, the DMST student conference.
+- [hackscout](https://github.com/fanispapaspyrou/hackscout), November 2026: daily hackathon scout that sends me Telegram alerts; the same need later became lineup.
+- [alpenguard](https://github.com/fanispapaspyrou/alpenguard), November 2026: avalanche safety map for ski touring, built with a university team, showing the bulletin, slope angles and trip reports in 3D. [Live demo](https://alpenguard-theta.vercel.app)
+- [company_lookup_agent](https://github.com/fanispapaspyrou/company_lookup_agent), November 2026: researches a company from its URL and writes a sourced profile, with a hand-written Gemini tool-calling loop.
+- [subtrack](https://github.com/fanispapaspyrou/subtrack), August 2026: command-line tracker for subscriptions and free trials, tested in CI.
 
-Hackathons so far: Gen AI Summit in November 2026, and Commit Athens in December 2026, where our team of three built a hand-tracking 3D mini game in about two hours. I'm looking for teammates for the next ones: find me on [LinkedIn](https://www.linkedin.com/in/fanis-papaspyrou).
+### Hackathons
+
+- Commit Athens, December 2026: our team of three built a hand-tracking 3D mini game in about two hours.
+- Gen AI Summit, November 2026: my first hackathon.
+
+### About
+
+First-year Management Science and Technology student at AUEB. I work in Python and TypeScript, with React, Supabase, Vercel, the Claude API and Claude Code. Before university I led my school's CanSat team in the 2024 Greek national competition. Off the keyboard I ski every winter and run; my 5 km best is 20:40.
+
+Thanks for reading,\
+Fanis

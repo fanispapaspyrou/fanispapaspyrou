@@ -4,3 +4,7 @@ AGENTS.md
 .mcp.json
 __pycache__/
 .DS_Store
+# design notes for local work, not part of the profile
+PRODUCT.md
+DESIGN.md
+.impeccable/
