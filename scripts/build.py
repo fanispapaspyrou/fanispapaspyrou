@@ -16,13 +16,13 @@ THEMES = {
     "light": dict(
         bg="#F4F6F3", ink="#1D2A31", muted="#5B6871", contour="#B08260",
         contour_index="#8C5B36", route="#D42A2F", course="#B4317A",
-        grid="#CCD5D8", dot="#97A3AA", frame="#C3CDD0",
+        grid="#CCD5D8", dot="#97A3AA", frame="#C3CDD0", water="#3F7FA8",
         slope=["#F3D23C", "#EE8A2C", "#D42A2F", "#8A3F9E"], slope_op=0.62,
     ),
     "dark": dict(
         bg="#132029", ink="#E9EDE7", muted="#9AA8B1", contour="#6E5642",
         contour_index="#9A7758", route="#FF5B54", course="#E46BB0",
-        grid="#253642", dot="#5F707B", frame="#2C3F4B",
+        grid="#253642", dot="#5F707B", frame="#2C3F4B", water="#6FA8CF",
         slope=["#C9AC2C", "#D4762A", "#D9423C", "#9A5AB5"], slope_op=0.8,
     ),
 }
@@ -366,34 +366,108 @@ def art_agent(t):
             f'<g fill="none" stroke="{c}" stroke-width="2.6"><path d="{legs}{tri}"/>{circles}{fin}</g>{labels}')
 
 
-def art_subtrack(t):
-    x0, x1, y = 46, 554, 128
-    seg = (x1 - x0) / 12
-    bar = "".join(
-        f'<rect x="{x0 + k * seg:.1f}" y="{y}" width="{seg:.1f}" height="9" '
-        f'fill="{t["ink"] if k % 2 == 0 else t["bg"]}"/>' for k in range(12))
-    months = "".join(
-        f'<text x="{x0 + (k + 0.5) * seg:.1f}" y="{y + 34}" class="t" font-size="14" '
-        f'fill="{t["muted"]}" text-anchor="middle">{m}</text>' for k, m in enumerate("JFMAMJJASOND"))
-    marks = [(0.9, "€9.99", 62), (2.4, "€4.99", 88), (4.1, "€11.99", 52), (6.9, "€9.99", 78), (9.6, "€29", 58)]
-    stems = "".join(
-        f'<path d="M{x0 + m * seg:.1f} {top}V{y - 4}" stroke="{t["ink"]}" stroke-width="1.6"/>'
-        f'<path d="M{x0 + m * seg - 5:.1f} {y - 10}h10l-5 7z" fill="{t["ink"]}"/>'
-        f'<text x="{x0 + m * seg + 7:.1f}" y="{top + 11}" class="t" font-size="15" fill="{t["ink"]}">{label}</text>'
-        for m, label, top in marks)
-    tx = x0 + 8.15 * seg
-    trial = (f'<path d="M{tx:.1f} 34V{y - 4}" stroke="{t["route"]}" stroke-width="2.2"/>'
-             f'<path d="M{tx - 6:.1f} {y - 11}h12l-6 8z" fill="{t["route"]}"/>'
-             f'<text x="{tx + 8:.1f}" y="46" class="t" font-size="15" font-weight="600" fill="{t["route"]}">trial ends in 3 days</text>')
-    return (f'<rect width="{CW}" height="{IH}" fill="{t["bg"]}"/>{stems}{trial}'
-            f'<g stroke="{t["ink"]}" stroke-width="1.4">{bar}</g>{months}')
+def art_cue(t):
+    """Course sources as tributaries that join into one river and end in one lake."""
+    def f(x, y):
+        return (gauss(x, y, 150, 0, 260, 70, 0.7) + gauss(x, y, 170, 240, 240, 60, 0.6)
+                + gauss(x, y, 560, 230, 120, 70, 0.4)
+                + 0.03 * math.sin(x / 27 + y / 41) + 0.02 * math.sin(x / 15 - y / 33))
+
+    layer, *_ = contour_layer(f, CW, IH, 6, [0.1 + 0.07 * k for k in range(10)], 5, t, opacity=0.4)
+    w = t["water"]
+    streams = [  # (path, width)
+        ("M20 32 C90 32 140 72 200 86", 1.6),
+        ("M20 110 C90 112 150 94 200 86", 1.6),
+        ("M200 86 C240 96 265 116 300 121", 2.4),
+        ("M20 188 C120 188 220 142 300 121", 1.6),
+        ("M300 121 C330 126 345 133 370 133", 3.1),
+        ("M300 214 C318 178 345 142 370 133", 1.6),
+        ("M370 133 C400 131 425 119 456 114", 3.8),
+    ]
+    rivers = "".join(f'<path d="{d}" stroke-width="{sw}"/>' for d, sw in streams)
+    labels = "".join(
+        f'<text x="{x}" y="{y}" class="t halo" font-size="14" fill="{t["muted"]}">{name}</text>'
+        for x, y, name in ((22, 24, "files"), (22, 102, "announcements"), (22, 180, "forums"),
+                           (316, 205, "pages")))
+    lake = (f'<ellipse cx="516" cy="108" rx="62" ry="40" fill="{w}" fill-opacity=".22" '
+            f'stroke="{w}" stroke-width="2"/>'
+            f'<text x="516" y="104" class="t" font-size="14" fill="{t["ink"]}" text-anchor="middle">one page</text>'
+            f'<text x="516" y="122" class="t" font-size="14" fill="{t["ink"]}" text-anchor="middle">per project</text>')
+    return (f'<rect width="{CW}" height="{IH}" fill="{t["bg"]}"/>{layer}'
+            f'<g fill="none" stroke="{w}" stroke-linecap="round">{rivers}</g>{labels}{lake}')
+
+
+def art_lineup(t, w, h):
+    """Events as spot heights: each one's score is the height of the terrain where it sits."""
+    hills = [(260, 95, 150, 90, 1.0), (700, 150, 170, 80, 0.86), (1010, 70, 120, 70, 0.78),
+             (470, 210, 140, 60, 0.45), (900, 230, 160, 50, 0.4)]
+
+    def f(x, y):
+        return (sum(gauss(x, y, cx, cy, sx, sy, a, power=1.5) for cx, cy, sx, sy, a in hills)
+                + 0.03 * math.sin(x / 37 + y / 53) + 0.025 * math.sin(x / 21 - y / 31))
+
+    layer, grid, _, _ = contour_layer(f, w, h, 6, [0.08 + 0.06 * k for k in range(16)], 5, t, opacity=0.55)
+    top = max(max(row) for row in grid)
+    rng = random.Random(5)
+    spots = [(cx, cy) for cx, cy, *_ in hills[:3]]
+    tries = 0
+    while len(spots) < 22 and tries < 4000:
+        tries += 1
+        p = (rng.uniform(40, w - 50), rng.uniform(36, h - 26))
+        if all(math.dist(p, q) > 92 for q in spots):
+            spots.append(p)
+    marks = []
+    for x, y in spots:
+        score = max(0, min(10, round(10 * f(x, y) / top)))
+        if score >= 8:
+            s = 17
+            marks.append(
+                f'<path d="M{x:.1f} {y - s * 0.62:.1f}L{x + s / 2:.1f} {y + s * 0.32:.1f}L{x - s / 2:.1f} {y + s * 0.32:.1f}Z" '
+                f'fill="{t["route"]}" stroke="{t["bg"]}" stroke-width="2.5" paint-order="stroke"/>'
+                f'<text x="{x + 14:.1f}" y="{y + 9:.1f}" class="d halo" font-size="30" fill="{t["ink"]}">{score}</text>')
+        else:
+            colour = t["ink"] if score >= 5 else t["dot"]
+            marks.append(
+                f'<circle cx="{x:.1f}" cy="{y:.1f}" r="3.6" fill="{colour}"/>'
+                f'<text x="{x + 8:.1f}" y="{y + 6:.1f}" class="d halo" font-size="19" fill="{colour}">{score}</text>')
+    return f'<rect width="{w}" height="{h}" fill="{t["bg"]}"/>{layer}{"".join(marks)}'
+
+
+FW, FH, FIH = 1200, 470, 262  # featured card size, illustration height
+
+FEATURED = dict(
+    slug="lineup", title="lineup", url="https://www.meetlineup.app", url_label="meetlineup.app",
+    lines=["Installable web app that scouts hackathons, conferences and fellowships",
+           "every morning and scores each one 0 to 10 for you, with the reason why."],
+    stack="React, TypeScript, Supabase, Claude Haiku, Vercel, GitHub Actions")
+
+
+def featured_card(t, p):
+    alt = f"{p['title']}, live at {p['url_label']}: {' '.join(p['lines'])}"
+    body = "".join(
+        f'<text x="42" y="{384 + 34 * k}" class="t" font-size="25" fill="{t["ink"]}">{line}</text>'
+        for k, line in enumerate(p["lines"]))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {FW} {FH}" width="{FW}" height="{FH}" role="img" aria-labelledby="title">
+<title id="title">{alt}</title>
+{styles(t)}
+<defs><clipPath id="art"><rect x="1" y="1" width="{FW - 2}" height="{FIH}"/></clipPath></defs>
+<rect width="{FW}" height="{FH}" fill="{t['bg']}"/>
+<g clip-path="url(#art)">{art_lineup(t, FW, FIH)}</g>
+<line x1="1" x2="{FW - 1}" y1="{FIH + 0.5}" y2="{FIH + 0.5}" stroke="{t['frame']}"/>
+<text x="40" y="336" class="d" font-size="64" fill="{t['ink']}">{p['title']}</text>
+<text x="{FW - 42}" y="334" class="d" font-size="32" fill="{t['route']}" text-anchor="end">{p['url_label']}</text>
+{body}
+<text x="42" y="{FH - 22}" class="t" font-size="19" fill="{t['muted']}">{p['stack']}</text>
+<rect x=".5" y=".5" width="{FW - 1}" height="{FH - 1}" fill="none" stroke="{t['frame']}"/>
+</svg>
+"""
 
 
 PROJECTS = [
-    dict(slug="hackscout", title="hackscout", art=art_hackscout,
-         lines=["Daily scout for hackathons and tech events.",
-                "Filters them by my criteria, alerts me on Telegram."],
-         stack="TypeScript, Claude, Cloudflare Workers, Turso, Telegram"),
+    dict(slug="cue", title="cue", art=art_cue,
+         lines=["Turns AUEB's Moodle into one page per course",
+                "project, every deadline linked to its source."],
+         stack="Python, Claude, React, TypeScript, Supabase"),
     dict(slug="alpenguard", title="alpenguard", art=art_alpenguard,
          lines=["Avalanche safety map for ski touring with the",
                 "bulletin, slope angles and trip reports in 3D."],
@@ -402,10 +476,10 @@ PROJECTS = [
          lines=["Researches a company from its URL and writes a",
                 "sourced profile. Hand-written tool-calling loop."],
          stack="Python, Gemini, Firecrawl, Pydantic, Streamlit"),
-    dict(slug="subtrack", title="subtrack", art=art_subtrack,
-         lines=["Command-line tracker for subscriptions,",
-                "renewal dates and free trials. Tested in CI."],
-         stack="Python, pytest, GitHub Actions"),
+    dict(slug="hackscout", title="hackscout", art=art_hackscout,
+         lines=["Daily scout for hackathons and tech events.",
+                "Filters them by my criteria, alerts me on Telegram."],
+         stack="TypeScript, Claude, Cloudflare Workers, Turso, Telegram"),
 ]
 
 
@@ -423,24 +497,30 @@ def readme():
         alt = f"{p['title']}: {' '.join(p['lines'])} Built with {p['stack']}."
         cards.append(f'<a href="https://github.com/{USER}/{p["slug"]}">{picture(p["slug"], alt, "49%")}</a>')
     grid = f"<p>\n{cards[0]}\n{cards[1]}\n</p>\n<p>\n{cards[2]}\n{cards[3]}\n</p>"
+    f = FEATURED
+    f_alt = (f"{f['title']}, live at {f['url_label']}: {' '.join(f['lines'])} Built with {f['stack']}. "
+             "The picture shows events as spot heights on a contour map, the best-scoring ones on the summits.")
+    featured = f'<a href="https://github.com/{USER}/{f["slug"]}">{picture(f["slug"], f_alt)}</a>'
     hero_alt = ("Theofanis Papaspyrou. Tech enthusiast building AI agents and web tools. "
                 "A contour map with a ski-touring track climbing to a summit.")
     return f"""{picture("hero", hero_alt)}
 
-I'm Fanis, a tech enthusiast in my first year of Management Science and Technology at AUEB in Athens. I learn by building: small AI agents and web tools in Python and TypeScript, usually for a problem I actually have. Long term, I want to start a company.
+I'm Fanis, a tech enthusiast in my first year of Management Science and Technology at AUEB in Athens. I learn by building: AI agents and web tools in Python and TypeScript, usually for a problem I actually have. Right now that's lineup, which finds the tech events worth going to, and cue, which turns Moodle into one clear page per course project. Long term, I want to start a company.
 
 ### Projects
 
+{featured}
+
 {grid}
 
-alpenguard runs live at [alpenguard-theta.vercel.app](https://alpenguard-theta.vercel.app).
+lineup is live at [meetlineup.app](https://www.meetlineup.app), and alpenguard at [alpenguard-theta.vercel.app](https://alpenguard-theta.vercel.app).
 
 ### What I build with
 
-- **Python** for agents, command-line tools and Streamlit apps
+- **Python** for agents, data pipelines and command-line tools
 - **TypeScript and React** with Vite, Tailwind, GSAP, Three.js and MapLibre
-- **AI tooling:** Claude Code, Gemini function calling, MCP, Firecrawl
-- **Shipping:** GitHub Actions, Cloudflare Workers, Vercel
+- **AI:** the Claude API, Claude Code, Gemini function calling, MCP, Firecrawl
+- **Shipping:** Supabase, Vercel, GitHub Actions and Cloudflare Workers, with Playwright for end-to-end tests
 
 ### Away from the keyboard
 
@@ -448,18 +528,28 @@ alpenguard runs live at [alpenguard-theta.vercel.app](https://alpenguard-theta.v
 - Skiing every winter since ski academy as a kid, which is where alpenguard came from. I also run: 5 km in 20:40.
 - On the sponsors team at FSDET, the DMST student conference.
 
-Right now I'm working through CS50x and went to my first hackathon in November 2026. I'm looking for teammates for the next ones: find me on [LinkedIn](https://www.linkedin.com/in/fanis-papaspyrou).
+Hackathons so far: Gen AI Summit in November 2026, and Commit Athens in December 2026, where our team of three built a hand-tracking 3D mini game in about two hours. I'm looking for teammates for the next ones: find me on [LinkedIn](https://www.linkedin.com/in/fanis-papaspyrou).
 """
 
 
 def main():
     ASSETS.mkdir(parents=True, exist_ok=True)
+    written = set()
+
+    def write(name, svg):
+        (ASSETS / name).write_text(svg, encoding="utf-8")
+        written.add(name)
+
     for name, t in THEMES.items():
-        (ASSETS / f"hero-{name}.svg").write_text(hero(t), encoding="utf-8")
+        write(f"hero-{name}.svg", hero(t))
+        write(f"{FEATURED['slug']}-{name}.svg", featured_card(t, FEATURED))
         for p in PROJECTS:
             alt = f"{p['title']}: {' '.join(p['lines'])}"
-            svg = card(t, p["title"], p["lines"], p["stack"], p["art"](t), alt)
-            (ASSETS / f"{p['slug']}-{name}.svg").write_text(svg, encoding="utf-8")
+            write(f"{p['slug']}-{name}.svg", card(t, p["title"], p["lines"], p["stack"], p["art"](t), alt))
+    for stale in [*ASSETS.glob("*-light.svg"), *ASSETS.glob("*-dark.svg")]:  # projects no longer listed
+        if stale.name not in written:
+            stale.unlink()
+            print(f"removed {stale.name}")
     (ROOT / "README.md").write_text(readme(), encoding="utf-8")
     for f in sorted(ASSETS.iterdir()):
         print(f"{f.name:34} {f.stat().st_size / 1024:6.1f} KB")
