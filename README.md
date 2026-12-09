@@ -17,7 +17,7 @@ Management Science & Technology @ AUEB, Athens. I build AI products and put them
 
 | # | project | what it does |
 |---|---|---|
-| ★ | [**lineup**](https://github.com/fanispapaspyrou/lineup) | scouts opportunities daily, from fellowships and conferences to hackathons and meetups, and scores each 0–10 for you, with the reason why · grew out of [hackscout](https://github.com/fanispapaspyrou/hackscout), my Telegram prototype · installable PWA · [live](https://www.meetlineup.app) |
+| ★ | [**lineup**](https://github.com/fanispapaspyrou/lineup) | scouts tech opportunities daily, from hackathons and meetups to fellowships and scholarships, and scores each 0–10 for you, with the reason why · grew out of [hackscout](https://github.com/fanispapaspyrou/hackscout), my Telegram prototype · installable PWA · [live](https://www.meetlineup.app) |
 | 1 | [**Compass**](https://github.com/Anemosalo/Ekpathonn) | helps blind and low-vision people hear what's in front of them and where · iPhone LiDAR, 3D audio, AI scene descriptions in Greek · team build, 🥈 2nd place at EKPAthon 2026 |
 | 2 | [**cue**](https://github.com/fanispapaspyrou/cue) | turns a university Moodle into one clear page per course project |
 | 3 | [**alpenguard**](https://github.com/fanispapaspyrou/alpenguard) | avalanche safety for ski touring · bulletin, slope angles and trip reports on one 3D map · [demo](https://alpenguard-theta.vercel.app) |
