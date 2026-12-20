@@ -17,11 +17,11 @@ Management Science & Technology @ AUEB, Athens. I build AI products and put them
 
 | # | project | what it does |
 |---|---|---|
-| ★ | [**lineup**](https://github.com/fanispapaspyrou/lineup) | scouts tech opportunities daily, from hackathons and meetups to fellowships and scholarships, and scores each 0–10 for you, with the reason why · grew out of [hackscout](https://github.com/fanispapaspyrou/hackscout), my Telegram prototype · installable PWA · [live](https://www.meetlineup.app) |
-| 1 | [**Owly**](https://github.com/dimos-vasalakis/Owly) | reads your paperwork and tells you what it asks of you, with every fact boxed where it's printed · team build with Dimos for the Fireworks Ultra-fast Buildathon · [live](https://meetowly.com) |
+| ★ | [**Lineup**](https://github.com/fanispapaspyrou/lineup) | scouts tech opportunities daily, from hackathons and meetups to fellowships and scholarships, and scores each 0–10 for you, with the reason why · grew out of [hackscout](https://github.com/fanispapaspyrou/hackscout), my Telegram prototype · installable PWA · [live](https://www.meetlineup.app) |
+| 1 | [**Owly**](https://github.com/dimos-vasalakis/Owly) | reads your paperwork and tells you what it asks of you, with every fact boxed where it's printed · flags likely scams, cross-checks payment receipts against the notice (a bank transaction ID can't pass as a payment reference) and answers questions with cited quotes · never pays or sends anything · team build with Dimos for the Fireworks Ultra-fast Buildathon · [live](https://meetowly.com) |
 | 2 | [**Compass**](https://github.com/Anemosalo/Ekpathonn) | helps blind and low-vision people hear what's in front of them and where · iPhone LiDAR, 3D audio, AI scene descriptions in Greek · team build, 🥈 2nd place at EKPAthon 2026 |
-| 3 | [**cue**](https://github.com/fanispapaspyrou/cue) | turns a university Moodle into one clear page per course project |
-| 4 | [**alpenguard**](https://github.com/fanispapaspyrou/alpenguard) | avalanche safety for ski touring · bulletin, slope angles and trip reports on one 3D map · [demo](https://alpenguard-theta.vercel.app) |
+| 3 | [**Cue**](https://github.com/fanispapaspyrou/cue) | a small open-source page of DMST (AUEB) course announcements, projects and deadlines from Moodle, summarised, each linking back to Moodle · [live](https://cue-dmst.vercel.app) |
+| 4 | [**AlpenGuard**](https://github.com/fanispapaspyrou/alpenguard) | avalanche safety for ski touring · bulletin, slope angles and trip reports on one 3D map · [demo](https://alpenguard-theta.vercel.app) |
 | 5 | [**company_lookup_agent**](https://github.com/fanispapaspyrou/company_lookup_agent) | researches any company from its URL · hand-written Gemini tool-calling loop, Pydantic output |
 | 6 | [**ScanPlay**](https://github.com/fanispapaspyrou/commit_athens) | hand-tracking 3D mini game: move and resize objects with your bare hand · Commit Athens hackathon build |
 | 7 | [**subtrack**](https://github.com/fanispapaspyrou/subtrack) | CLI tracker for subscriptions and free trials · tested in CI |
